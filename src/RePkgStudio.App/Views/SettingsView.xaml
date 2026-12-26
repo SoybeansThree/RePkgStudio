@@ -1,0 +1,378 @@
+<UserControl x:Class="RePkgStudio.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  Padding="0,0,6,0"
+                  Focusable="False">
+        <StackPanel MaxWidth="960" HorizontalAlignment="Stretch" Margin="0,0,0,14">
+            <TextBlock Text="设置" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="配置提取工具、壁纸来源与保存位置。更改将自动保存。"
+                       Style="{StaticResource BodySecondaryStyle}" Margin="0,5,0,16" />
+
+            <!-- 提取工具 -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SettingsIconTileStyle}">
+                            <ui:SymbolIcon Symbol="Wrench24" FontSize="17"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="提取工具" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="指定本机已有的外部工具。RePKG 用于解包 PKG，FFmpeg 仅用于导出视频贴图的静帧。"
+                                       Style="{StaticResource BodySecondaryStyle}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="RePKG 程序" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding RePkgStatusText}" Margin="10,0,0,0" FontSize="12"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding RePkgStatusText}" MaxWidth="620">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding RePkgStatusKey}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding RePkgStatusKey}" Value="invalid">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox Text="{Binding RePkgPath, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="输入或选择 RePKG.exe 路径，例如 D:\repkg\RePKG.exe" />
+                        <ui:Button Grid.Column="1" Content="选择 RePKG" Command="{Binding BrowseRePkgCommand}"
+                                   Margin="8,0,0,0" ToolTip="选择已有的 RePKG.exe" />
+                        <ui:Button Grid.Column="2" Content="自动检测" Command="{Binding AutoDetectRePkgCommand}"
+                                   Margin="8,0,0,0" ToolTip="在常见目录、软件目录和固定磁盘中查找 RePKG.exe" />
+                        <ui:Button Grid.Column="3" Content="验证" Command="{Binding ValidateRePkgCommand}"
+                                   Margin="8,0,0,0" ToolTip="运行 RePKG --version 验证程序版本" />
+                    </Grid>
+                    <TextBlock Text="RePKG 由用户自行准备。本软件仅调用该程序，不修改其所在目录。"
+                               Style="{StaticResource SettingsHintStyle}" Margin="0,6,0,0" />
+
+                    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" Margin="0,16,0,14" />
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="FFmpeg（可选，用于视频贴图静帧）" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding FfmpegStatusText}" Margin="10,0,0,0" FontSize="12"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding FfmpegStatusText}" MaxWidth="560">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding FfmpegStatusKey}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding FfmpegStatusKey}" Value="invalid">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox Text="{Binding FfmpegPath, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="留空时自动查找 PATH、软件目录及常见安装位置" />
+                        <ui:Button Grid.Column="1" Content="选择 FFmpeg" Command="{Binding BrowseFfmpegCommand}"
+                                   Margin="8,0,0,0" ToolTip="选择已有的 ffmpeg.exe" />
+                        <ui:Button Grid.Column="2" Content="自动检测" Command="{Binding AutoDetectFfmpegCommand}"
+                                   Margin="8,0,0,0" ToolTip="在软件目录、PATH 和常见安装位置查找 ffmpeg.exe" />
+                    </Grid>
+                    <TextBlock Text="FFmpeg 仅用于截取视频贴图的静帧。未安装时仍会导出 .mov / .mp4 视频，不生成静帧。"
+                               Style="{StaticResource SettingsHintStyle}" Margin="0,6,0,0" />
+                    <CheckBox Content="导出视频贴图时截取静帧" IsChecked="{Binding ExtractVideoStill, Mode=TwoWay}"
+                              Margin="0,12,0,0"
+                              ToolTip="关闭后仍导出内嵌视频与原始 TEX，但不调用 FFmpeg，也不提示缺少 FFmpeg。" />
+                    <TextBlock Text="关闭后仅导出内嵌视频（.mov / .mp4）与原始 TEX，不调用 FFmpeg，也不提示缺少 FFmpeg。"
+                               Style="{StaticResource SettingsHintStyle}" Margin="27,5,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- 壁纸来源与输出位置 -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SettingsIconTileStyle}">
+                            <ui:SymbolIcon Symbol="FolderOpen24" FontSize="17"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="壁纸来源与输出位置" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="指定存放 .pkg 文件的源目录及提取产物的保存位置。更改后将重新扫描壁纸列表。"
+                                       Style="{StaticResource BodySecondaryStyle}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="源文件夹（自动识别 .pkg 文件）" Style="{StaticResource FieldLabelStyle}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SourceFolderStatusText}" Margin="10,0,0,0" FontSize="12" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SourceFolderStatusKey}" Value="ok">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorSuccessBrush}" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SourceFolderStatusKey}" Value="invalid">
+                                            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox Text="{Binding SourceFolder, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="例如 D:\Valve\steamapps\workshop\content\431960" />
+                        <ui:Button Grid.Column="1" Content="选择文件夹" Command="{Binding BrowseSourceCommand}" Margin="8,0,0,0" />
+                        <ui:Button Grid.Column="2" Content="检测 Steam" Command="{Binding AutoDetectSteamCommand}"
+                                   Margin="8,0,0,0" ToolTip="读取 Steam 库配置，定位 Wallpaper Engine 工坊目录（创意工坊 431960）" />
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <CheckBox Content="包含子文件夹" IsChecked="{Binding RecursiveScan, Mode=TwoWay}"
+                                  VerticalAlignment="Center"
+                                  ToolTip="同时扫描源文件夹子目录中的 .pkg 文件；Wallpaper Engine 工坊目录通常需要开启" />
+                        <TextBlock Text="同时扫描下级文件夹。Wallpaper Engine 工坊目录通常需要开启。" Style="{StaticResource CaptionStyle}"
+                                   VerticalAlignment="Center" Margin="10,0,0,0" />
+                    </StackPanel>
+
+                    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" Margin="0,16,0,14" />
+
+                    <TextBlock Text="输出文件夹（产物保存位置）" Style="{StaticResource FieldLabelStyle}" Margin="0,0,0,6" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ui:TextBox Text="{Binding OutputRoot, UpdateSourceTrigger=PropertyChanged}"
+                                    PlaceholderText="留空时使用软件目录下的 output 文件夹" />
+                        <ui:Button Grid.Column="1" Content="选择文件夹" Command="{Binding BrowseOutputCommand}" Margin="8,0,0,0" />
+                        <ui:Button Grid.Column="2" Content="恢复默认" Command="{Binding UseDefaultOutputCommand}"
+                                   Margin="8,0,0,0" ToolTip="恢复为软件目录下的 output 文件夹" />
+                    </Grid>
+                    <TextBlock Text="{Binding OutputFolderHint}" Style="{StaticResource SettingsHintStyle}" Margin="0,6,0,0" />
+                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                        <TextBlock Text="实际保存位置" Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding EffectiveOutputRoot}" FontSize="12" Margin="8,0,0,0"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   ToolTip="{Binding EffectiveOutputRoot}"
+                                   Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                        <ui:Button Content="打开" Appearance="Transparent" Command="{Binding OpenRootOutputFolderCommand}"
+                                   Padding="8,3" Margin="6,0,0,0" FontSize="12" ToolTip="打开当前输出文件夹" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 外观与行为 -->
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SettingsIconTileStyle}">
+                            <ui:SymbolIcon Symbol="PaintBrush24" FontSize="17"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="外观与行为" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="主题与提取选项仅影响本机界面和操作流程，不修改壁纸源文件。"
+                                       Style="{StaticResource BodySecondaryStyle}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="界面主题" Style="{StaticResource FieldLabelStyle}" />
+                            <TextBlock Text="跟随系统、浅色或深色" Style="{StaticResource CaptionStyle}" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <ComboBox Grid.Column="1" Width="160" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                  ItemsSource="{Binding ThemeOptions}" DisplayMemberPath="Name"
+                                  SelectedValuePath="Value" SelectedValue="{Binding SelectedTheme, Mode=TwoWay}" />
+                    </Grid>
+                    <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}" Margin="0,16,0,14" />
+                    <CheckBox Content="选中壁纸后自动提取静态图" IsChecked="{Binding AutoExtractOnSelect, Mode=TwoWay}"
+                               ToolTip="选中尚未提取或源文件已变更的壁纸时，自动调用 RePKG 提取。" />
+                    <TextBlock Text="关闭后，仅在点击“提取静态图”时调用 RePKG。"
+                               Style="{StaticResource SettingsHintStyle}" Margin="27,5,0,0" />
+                    <CheckBox Content="清除产物前显示二次确认" IsChecked="{Binding ConfirmBeforeClearingOutput, Mode=TwoWay}"
+                               Margin="0,14,0,0"
+                               ToolTip="关闭后，点击“清除产物”会直接删除所选壁纸的提取产物目录，不再弹窗确认。" />
+                    <TextBlock Text="关闭后，点击“清除产物”将直接删除所选壁纸的提取产物目录，请谨慎操作。"
+                               Style="{StaticResource SettingsHintStyle}" Margin="27,5,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- 数据与运行时 -->
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Style="{StaticResource SettingsIconTileStyle}">
+                            <ui:SymbolIcon Symbol="Database24" FontSize="17"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="数据与运行时" Style="{StaticResource SectionTitleStyle}" />
+                            <TextBlock Text="设置、日志与默认提取产物保存在软件目录中；升级或卸载时不会删除这些数据。"
+                                       Style="{StaticResource BodySecondaryStyle}" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Style="{StaticResource InsetCardStyle}" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="软件目录" Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding SoftwareDirectory}" FontSize="12.5"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding SoftwareDirectory}" />
+                            <ui:Button Grid.Column="2" Content="打开" Appearance="Transparent"
+                                       Command="{Binding OpenSoftwareFolderCommand}" Padding="8,3" FontSize="12" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource InsetCardStyle}" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="数据目录" Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding DataDirectory}" FontSize="12.5"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding DataDirectory}" />
+                            <ui:Button Grid.Column="2" Content="打开" Appearance="Transparent"
+                                       Command="{Binding OpenDataFolderCommand}" Padding="8,3" FontSize="12" Margin="0,0,6,0" />
+                            <ui:Button Grid.Column="3" Content="复制路径" Appearance="Transparent"
+                                       Command="{Binding CopyTextCommand}" CommandParameter="{Binding DataDirectory}"
+                                       Padding="8,3" FontSize="12" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource InsetCardStyle}" Margin="0,0,0,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="输出目录" Style="{StaticResource CaptionStyle}" VerticalAlignment="Center" />
+                            <TextBlock Grid.Column="1" Text="{Binding EffectiveOutputRoot}" FontSize="12.5"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding EffectiveOutputRoot}" />
+                            <ui:Button Grid.Column="2" Content="打开" Appearance="Transparent"
+                                       Command="{Binding OpenRootOutputFolderCommand}" Padding="8,3" FontSize="12" Margin="0,0,6,0" />
+                            <ui:Button Grid.Column="3" Content="复制路径" Appearance="Transparent"
+                                       Command="{Binding CopyTextCommand}" CommandParameter="{Binding EffectiveOutputRoot}"
+                                       Padding="8,3" FontSize="12" />
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource InsetCardStyle}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="82" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="运行时" Style="{StaticResource CaptionStyle}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                            <StackPanel Grid.Column="1">
+                                <TextBlock Text="{Binding RuntimeRequirementText}" FontSize="12.5" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" />
+                                <Border Background="{DynamicResource SoftSuccessBrush}" CornerRadius="8"
+                                        Padding="10,8" Margin="0,8,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding RuntimeActiveText}" FontSize="12.5" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource SystemFillColorSuccessBrush}"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding RuntimeHint}" Style="{StaticResource CaptionStyle}"
+                                                   TextWrapping="Wrap" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock Text="{Binding InstalledRuntimesHeader}" Style="{StaticResource CaptionStyle}"
+                                           Margin="0,10,0,5" />
+                                <ItemsControl ItemsSource="{Binding InstalledRuntimes}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                                    BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                                    BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,5">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding DisplayName}" FontSize="12.5" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding InstallPathText}" Style="{StaticResource CaptionStyle}"
+                                                                   TextTrimming="CharacterEllipsis" ToolTip="{Binding InstallPathText}"
+                                                                   Margin="0,2,0,0" />
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text="{Binding VersionText}" FontSize="12.5"
+                                                               FontFamily="Consolas" VerticalAlignment="Center" Margin="12,0,12,0" />
+                                                    <Border Grid.Column="2" CornerRadius="10" Padding="9,3" VerticalAlignment="Center"
+                                                            Background="{DynamicResource SoftAccentBrush}">
+                                                        <TextBlock Text="{Binding BadgeText}" FontSize="11.5"
+                                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

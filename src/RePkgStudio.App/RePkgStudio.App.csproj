@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <RootNamespace>RePkgStudio.App</RootNamespace>
+    <AssemblyName>RePkgStudio</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <Version>1.1.8</Version>
+    <!-- 不捆绑运行时，直接复用本机已安装的 .NET 8 或更高主版本桌面运行时。 -->
+    <RollForward>LatestMajor</RollForward>
+    <Product>RePKG Studio</Product>
+    <AssemblyTitle>RePKG Studio</AssemblyTitle>
+    <Description>Wallpaper Engine PKG 可视化提取工具：指定 RePKG、扫描 PKG、匹配封面、分类展示产物。</Description>
+    <Company>RePKG Studio</Company>
+    <Copyright>Copyright © 2026 RePKG Studio</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <ProjectReference Include="..\RePkgStudio.Core\RePkgStudio.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\app.ico" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\logo-256.png" />
+    <Resource Include="Assets\logo-128.png" />
+  </ItemGroup>
+
+</Project>
